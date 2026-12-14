@@ -1,13 +1,13 @@
 /**
- * `@ezclassify/validator`: schema-only validation for EzClassify authoring
+ * `@ezclassify/validator`: offline validation for EzClassify authoring
  * documents.
  *
- * This checks a document against the published JSON Schema for its kind and
- * stops there. It does not load a scheme, resolve layers, evaluate rules, or
- * make an access decision. That is engine work, and the engine is not part of
- * this package or this repo. A document that passes here is well-formed;
- * whether it behaves as its author intended is a separate question that only a
- * runtime can answer.
+ * This checks a document against the published JSON Schema for its kind.
+ * Schemes also get rule-field and format plan checks. The validator does not
+ * resolve layers, evaluate rules, or make an access decision. That is engine
+ * work, and the engine is not part of this package or this repo. A document
+ * that passes here is well-formed; whether it behaves as its author intended is
+ * a separate question that only a runtime can answer.
  *
  * Authored-format plan checks sit alongside the schema: a field that can hold
  * two values and says nothing about what goes between them may pass the schema

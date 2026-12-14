@@ -1,7 +1,7 @@
 # @ezclassify/openapi
 
-The OpenAPI document for the EzClassify REST surface, and the declarations it is
-generated from.
+The EzClassify REST contract in YAML and JSON, with TypeScript types for
+HTTP request and response bodies at `./wire`.
 
 ```js
 import { createRequire } from 'node:module';

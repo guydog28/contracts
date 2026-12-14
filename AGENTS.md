@@ -21,7 +21,7 @@ The public EzClassify contract: the wire and definition types
 (`@ezclassify/schemas`), the OpenAPI document for the REST surface
 (`@ezclassify/openapi`), the conformance corpus (`@ezclassify/conformance`), a
 server that replays that corpus over HTTP (`@ezclassify/conformance-server`),
-a schema-only validator (`@ezclassify/validator`), and the shared TypeScript
+a document validator (`@ezclassify/validator`), and the shared TypeScript
 configuration (`@ezclassify/tsconfig`). It describes documents and the wire. It
 evaluates nothing.
 

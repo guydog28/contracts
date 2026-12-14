@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * `ezclassify-validate`: schema-only validation for EzClassify documents.
+ * `ezclassify-validate`: offline validation for EzClassify documents.
  *
  * Exit codes: 0 when every document validated, 1 when any failed, 2 on a usage
  * error. Nothing here evaluates a scheme; see the package docs for what that
@@ -25,8 +25,8 @@ Directories are walked recursively. Files with no recognized document envelope
 are skipped when walking a directory and reported when named directly.
 Malformed YAML or JSON files in a walked directory fail validation.
 
-This checks document shape only. It does not load a scheme, resolve layers, or
-evaluate rules. That requires an EzClassify runtime.`;
+Checks document schemas and, for schemes, rule-field combinations and format
+plans. Resolving layers and evaluating rules require an EzClassify runtime.`;
 
 function parseArgs(argv) {
     const targets = [];

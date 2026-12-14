@@ -15,7 +15,7 @@ EzClassify runtime.
 
 This repository holds the wire and definition types, the JSON Schemas derived
 from them, the OpenAPI spec for the REST surface, the conformance corpus every
-SDK is measured against, and a schema-only validator you can run on your own
+SDK is measured against, and a document validator you can run on your own
 documents. Its packages are Apache-2.0 licensed and depend only on one another and
 third-party packages.
 
@@ -26,15 +26,15 @@ decision.
 
 ## Packages
 
-| Package                          | What it is                                                                                                                      |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `@ezclassify/types`              | Hand-written TypeScript interfaces for every document and wire shape. The source of truth.                                      |
-| `@ezclassify/schemas`            | JSON Schemas for scheme, guide, access, context, and crosswalk documents, derived from the types.                               |
-| `@ezclassify/openapi`            | The OpenAPI document for the REST surface, plus the route declarations and HTTP body types it is generated from.                |
-| `@ezclassify/conformance`        | Test vectors: plans, reference fixtures, HTTP recordings, the golden wire corpus, per-SDK matrix.                               |
-| `@ezclassify/conformance-server` | Replays the wire corpus over real HTTP, so an SDK can be tested through its own HTTP stack.                                     |
-| `@ezclassify/validator`          | Schema-only validation for the scheme, guide, access, context and crosswalk documents you author. Run it with npx or import it. |
-| `@ezclassify/tsconfig`           | Shared TypeScript configuration.                                                                                                |
+| Package                          | What it is                                                                                                                   |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `@ezclassify/types`              | Hand-written TypeScript interfaces for every document and wire shape. The source of truth.                                   |
+| `@ezclassify/schemas`            | JSON Schemas for scheme, guide, access, context, and crosswalk documents, derived from the types.                            |
+| `@ezclassify/openapi`            | The REST contract as YAML and JSON, plus HTTP body types at `./wire`. Route declarations stay in this repository.            |
+| `@ezclassify/conformance`        | Test vectors: plans, reference fixtures, HTTP recordings, the golden wire corpus, per-SDK matrix.                            |
+| `@ezclassify/conformance-server` | Replays the wire corpus over real HTTP, so an SDK can be tested through its own HTTP stack.                                  |
+| `@ezclassify/validator`          | Document validation for the scheme, guide, access, context and crosswalk documents you author. Run it with npx or import it. |
+| `@ezclassify/tsconfig`           | Shared TypeScript configuration.                                                                                             |
 
 [`libs/openapi/openapi.yaml`](libs/openapi/openapi.yaml) is the REST contract. [`libs/openapi/openapi.json`](libs/openapi/openapi.json) beside it is the
 same document restated as JSON for consumers that do not read YAML. Both ship
@@ -87,10 +87,10 @@ npx @ezclassify/validator --kind guide g.yaml
 ```
 
 It exits 0 when every document validates, 1 when validation fails or no
-documents are found, and 2 for a usage error. What it checks is shape: required
-fields, types, enums, and structure. What it cannot check is behavior: whether your rules fire the
-way you meant, whether a layer composes as intended, whether an access policy
-denies what you think it denies. Those answers come from a runtime.
+documents are found, and 2 for a usage error. The validator checks each document against its
+schema. For schemes it also checks rule-field combinations and reports
+problems with authored format plans. Use a runtime to test which rules fire,
+how layers compose and which requests an access policy denies.
 
 ## Using the types
 

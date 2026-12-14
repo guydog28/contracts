@@ -2,7 +2,7 @@
     "name": "@ezclassify/contracts-monorepo",
     "version": "1.0.0-dev.30",
     "type": "module",
-    "description": "EzClassify public contracts: wire and definition types, JSON schemas, the OpenAPI spec, the conformance corpus, a replay server for it, and a schema-only validator",
+    "description": "EzClassify public contracts: wire and definition types, JSON schemas, the OpenAPI spec, the conformance corpus, a replay server for it, and a document validator",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/ezclassify/contracts.git"
